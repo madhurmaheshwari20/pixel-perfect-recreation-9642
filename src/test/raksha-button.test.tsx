@@ -17,6 +17,28 @@ describe("Raksha activation", () => {
     expect(onTap).toHaveBeenCalledTimes(1);
   });
 
+  it("treats a small finger wobble as a tap", () => {
+    const onTap = vi.fn();
+    render(<RakshaButton state="idle" onTap={onTap} />);
+    const shield = screen.getAllByRole("button")[0];
+    if (!shield) throw new Error("Shield missing");
+    fireEvent.pointerDown(shield, { pointerType: "touch", clientX: 100, clientY: 100 });
+    fireEvent.pointerMove(shield, { pointerType: "touch", clientX: 112, clientY: 108 });
+    fireEvent.pointerUp(shield, { pointerType: "touch", clientX: 112, clientY: 108 });
+    expect(onTap).toHaveBeenCalledTimes(1);
+  });
+
+  it("still treats a long finger move as a drag", () => {
+    const onTap = vi.fn();
+    render(<RakshaButton state="idle" onTap={onTap} />);
+    const shield = screen.getAllByRole("button")[0];
+    if (!shield) throw new Error("Shield missing");
+    fireEvent.pointerDown(shield, { pointerType: "touch", clientX: 100, clientY: 100 });
+    fireEvent.pointerMove(shield, { pointerType: "touch", clientX: 140, clientY: 100 });
+    fireEvent.pointerUp(shield, { pointerType: "touch", clientX: 140, clientY: 100 });
+    expect(onTap).not.toHaveBeenCalled();
+  });
+
   it("does not activate a cancelled touch", () => {
     const onTap = vi.fn();
     render(<RakshaButton state="idle" onTap={onTap} />);

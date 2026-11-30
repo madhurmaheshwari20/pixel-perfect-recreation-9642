@@ -7,7 +7,10 @@ import { cn } from "@/lib/utils";
 export type RakshaState = "idle" | "listening" | "danger";
 
 const SIZE = 92;
-const DRAG_THRESHOLD = 6;
+// Fingers wobble while tapping, especially for older users, so touch needs a
+// much larger move before it counts as a drag than a mouse does.
+const MOUSE_DRAG_THRESHOLD = 6;
+const TOUCH_DRAG_THRESHOLD = 24;
 
 const STATUS: Record<RakshaState, { hi: string; en: string }> = {
   idle: { hi: "शक हो तो दबाइए", en: "Tap if suspicious" },
@@ -21,7 +24,9 @@ const STATUS: Record<RakshaState, { hi: string; en: string }> = {
  */
 export function RakshaButton({ state, onTap }: { state: RakshaState; onTap: () => void }) {
   const wrapRef = useRef<HTMLDivElement>(null);
-  const start = useRef<{ px: number; py: number; x: number; y: number } | null>(null);
+  const start = useRef<{ px: number; py: number; x: number; y: number; threshold: number } | null>(
+    null,
+  );
   const dragged = useRef(false);
   const suppressClick = useRef(false);
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
@@ -31,19 +36,26 @@ export function RakshaButton({ state, onTap }: { state: RakshaState; onTap: () =
     if (!wrap) return;
     dragged.current = false;
     suppressClick.current = true;
-    start.current = { px: e.clientX, py: e.clientY, x: wrap.offsetLeft, y: wrap.offsetTop };
+    start.current = {
+      px: e.clientX,
+      py: e.clientY,
+      x: wrap.offsetLeft,
+      y: wrap.offsetTop,
+      threshold: e.pointerType === "mouse" ? MOUSE_DRAG_THRESHOLD : TOUCH_DRAG_THRESHOLD,
+    };
     e.currentTarget.setPointerCapture?.(e.pointerId);
   };
 
   const onPointerMove = (e: PointerEvent<HTMLButtonElement>) => {
     const s = start.current;
-    const wrap = wrapRef.current;
-    const parent = wrap?.offsetParent as HTMLElement | null;
-    if (!s || !wrap || !parent) return;
+    if (!s) return;
     const dx = e.clientX - s.px;
     const dy = e.clientY - s.py;
-    if (!dragged.current && Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
+    if (!dragged.current && Math.hypot(dx, dy) < s.threshold) return;
     dragged.current = true;
+    const wrap = wrapRef.current;
+    const parent = wrap?.offsetParent as HTMLElement | null;
+    if (!wrap || !parent) return;
     const maxX = parent.clientWidth - wrap.offsetWidth;
     const maxY = parent.clientHeight - wrap.offsetHeight;
     setPos({
@@ -90,6 +102,7 @@ export function RakshaButton({ state, onTap }: { state: RakshaState; onTap: () =
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerCancel}
+          onContextMenu={(event) => event.preventDefault()}
           onKeyDown={() => { suppressClick.current = false; }}
           onClick={(event) => {
             // Pointer release already activated the shield. Keep click for keyboard

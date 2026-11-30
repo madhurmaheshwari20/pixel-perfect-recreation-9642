@@ -4,7 +4,8 @@
 - [x] Reproduce unchecked summary and verify a deliberate shield tap detects the bank scam on preview and published site.
 - [x] Confirm published touch taps activate listening; the user's exact device failure is not reproduced.
 - [x] Activate the shared shield on release, add a tappable status label, and verify all four demo outcomes plus drag behavior; 19 relevant tests passed.
-- [ ] Confirm activation on the user's physical device after republishing — exact device failure was not reproduced here.
+- [x] Reproduce the phone failure: a finger tap with ~10px wobble counted as a drag; touch now allows a larger wobble (verified with a simulated wobbly tap through to the fraud warning).
+- [ ] Confirm on the user's phone after republishing — waits on the user.
 
 ## Published startup recovery
 - [x] Reproduce HTTP 500 on Parent, Guardian and Settings and identify the missing hosted dependency bundle.
