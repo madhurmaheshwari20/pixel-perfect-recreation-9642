@@ -1,6 +1,7 @@
 import { ShieldAlert, ShieldCheck } from "lucide-react";
 import { useRef, useState, type PointerEvent } from "react";
 
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export type RakshaState = "idle" | "listening" | "danger";
@@ -22,14 +23,16 @@ export function RakshaButton({ state, onTap }: { state: RakshaState; onTap: () =
   const wrapRef = useRef<HTMLDivElement>(null);
   const start = useRef<{ px: number; py: number; x: number; y: number } | null>(null);
   const dragged = useRef(false);
+  const suppressClick = useRef(false);
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
 
   const onPointerDown = (e: PointerEvent<HTMLButtonElement>) => {
     const wrap = wrapRef.current;
     if (!wrap) return;
     dragged.current = false;
+    suppressClick.current = true;
     start.current = { px: e.clientX, py: e.clientY, x: wrap.offsetLeft, y: wrap.offsetTop };
-    e.currentTarget.setPointerCapture(e.pointerId);
+    e.currentTarget.setPointerCapture?.(e.pointerId);
   };
 
   const onPointerMove = (e: PointerEvent<HTMLButtonElement>) => {
@@ -50,6 +53,12 @@ export function RakshaButton({ state, onTap }: { state: RakshaState; onTap: () =
   };
 
   const onPointerUp = () => {
+    const shouldActivate = start.current !== null && !dragged.current;
+    start.current = null;
+    if (shouldActivate) onTap();
+  };
+
+  const onPointerCancel = () => {
     start.current = null;
   };
 
@@ -71,7 +80,8 @@ export function RakshaButton({ state, onTap }: { state: RakshaState; onTap: () =
             />
           </>
         )}
-        <button
+        <Button
+          variant="ghost"
           type="button"
           aria-label={`Raksha – ${status.en}`}
           aria-pressed={state !== "idle"}
@@ -79,18 +89,21 @@ export function RakshaButton({ state, onTap }: { state: RakshaState; onTap: () =
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
-          onPointerCancel={onPointerUp}
-          onClick={() => {
-            if (dragged.current) {
-              dragged.current = false;
+          onPointerCancel={onPointerCancel}
+          onKeyDown={() => { suppressClick.current = false; }}
+          onClick={(event) => {
+            // Pointer release already activated the shield. Keep click for keyboard
+            // and assistive technology, without toggling twice on touch devices.
+            if (suppressClick.current || event.detail > 0) {
+              suppressClick.current = false;
               return;
             }
             onTap();
           }}
           className={cn(
-            "relative grid size-full touch-none cursor-grab select-none place-items-center rounded-full border-4 border-call-foreground/80 shadow-phone transition-colors focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-saffron active:cursor-grabbing",
+            "relative grid size-full touch-none cursor-grab select-none place-items-center rounded-full border-4 border-call-foreground/80 p-0 shadow-phone transition-colors hover:bg-safe focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-saffron active:cursor-grabbing [&_svg]:size-9",
             state === "danger"
-              ? "bg-danger text-danger-foreground animate-danger"
+              ? "bg-danger text-danger-foreground animate-danger hover:bg-danger"
               : "bg-safe text-safe-foreground",
           )}
         >
@@ -104,19 +117,23 @@ export function RakshaButton({ state, onTap }: { state: RakshaState; onTap: () =
               रक्षा
             </span>
           </span>
-        </button>
+        </Button>
       </div>
-      <span
+      <Button
+        type="button"
+        variant="ghost"
+        onClick={onTap}
+        aria-label={`Raksha status – ${status.en}`}
         className={cn(
-          "rounded-full px-3 py-1 text-center text-sm leading-tight shadow-soft",
-          state === "danger" ? "bg-danger text-danger-foreground" : "bg-call-foreground text-call",
+          "h-auto flex-col gap-0 whitespace-normal rounded-full px-3 py-1 text-center text-sm leading-tight shadow-soft",
+          state === "danger" ? "bg-danger text-danger-foreground hover:bg-danger" : "bg-call-foreground text-call hover:bg-call-foreground",
         )}
       >
         <span className="block font-semibold" lang="hi">
           {status.hi}
         </span>
         <span className="block text-xs opacity-80">{status.en}</span>
-      </span>
+      </Button>
     </div>
   );
 }

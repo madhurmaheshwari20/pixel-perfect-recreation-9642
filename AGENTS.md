@@ -35,6 +35,7 @@ use the editor.
 - Select build settings through `docker/build-target.ts`: only Docker supplies `RAKSHA_STATIC_BUILD=1` to disable Nitro and generate the `dist/client/index.html` SPA shell; default hosted builds keep Nitro and prerender all public pages so published dependencies remain fully bundled.
 - Router uses `trailingSlash: "preserve"`: prerender requests `/path/`, and the default redirect loops.
 - Retry module-download errors with a full document reload, not router invalidation, because browsers cache rejected dynamic imports; keep ordinary errors on the router retry path.
+- Activate the draggable Raksha shield on non-drag pointer release, suppress the follow-up click, and retain keyboard and status-label activation so touch devices do not depend on a synthetic click.
 - All browser state (people, alerts, AI settings) lives in localStorage and is read in effects after hydration, never in useState initialisers.
 - Detection rules live only in `src/lib/raksha/detector.ts`; alert = strong signal + urgency + score threshold. `src/test/detector.test.ts` keeps every demo script's `isScam` in sync — update both together.
 - Cross-tab sync goes through `src/lib/raksha/alert-sync.ts` (BroadcastChannel, localStorage fallback); never store audio or full transcripts, only the two-line summary.
