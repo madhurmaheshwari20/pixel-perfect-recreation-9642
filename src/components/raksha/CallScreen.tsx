@@ -86,7 +86,7 @@ export function CallScreen({ session }: { session: CallSession }) {
           {s.mode === "demo"
             ? s.practice
               ? "अभ्यास · Practice"
-              : "डेमो · Demo call"
+              : "नमूना कॉल · Simulated call"
             : "लाइव माइक · Live mic"}
         </span>
         <div className="mt-4 flex items-center gap-3">

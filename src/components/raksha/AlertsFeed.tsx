@@ -39,8 +39,8 @@ export function AlertsFeed({
             अभी कोई अलर्ट नहीं
           </p>
           <p className="text-muted-foreground">
-            No alerts yet. Open the Parent view in another tab and play a demo scam call – the alert
-            lands here instantly.
+            No alerts yet. Open the Parent screen in another tab and try a scam call – the alert lands
+            here instantly.
           </p>
         </div>
       ) : (

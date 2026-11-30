@@ -1,4 +1,4 @@
-import { Mic, PhoneCall, Truck, Siren, HeartPulse, Landmark } from "lucide-react";
+import { Mic, PhoneCall, Truck, Siren, HeartPulse, Landmark, Smartphone } from "lucide-react";
 
 import type { CallSession } from "@/hooks/use-call-session";
 import { DEMO_SCRIPTS } from "@/lib/raksha/demo-scripts";
@@ -13,15 +13,24 @@ const ICONS: Record<string, typeof PhoneCall> = {
   delivery: Truck,
 };
 
-/** Phone "home" before a call: pick a demo call or start live mic mode. */
+/** The parent's phone before a call: try a simulated call or start live mic mode. */
 export function CallHome({ session }: { session: CallSession }) {
+  const person = session.person;
   return (
-    <div className="flex h-full flex-col overflow-y-auto bg-card px-4 pb-6 pt-6">
-      <div className="text-center">
-        <p className="font-display text-2xl font-bold" lang="hi">
-          डेमो कॉल चलाइए
+    <div className="flex h-full flex-col overflow-y-auto bg-card px-4 pb-6 pt-5">
+      {person && (
+        <p className="mx-auto flex items-center gap-2 rounded-full bg-muted px-4 py-1 text-sm text-muted-foreground">
+          <Smartphone className="size-4 shrink-0" aria-hidden />
+          <span>
+            <span lang="hi">{person.nameHi} का फ़ोन</span> · {person.name}'s phone
+          </span>
         </p>
-        <p className="text-muted-foreground">Play demo call – no mic or key needed</p>
+      )}
+      <div className="mt-4 text-center">
+        <p className="font-display text-2xl font-bold" lang="hi">
+          कॉल आज़माइए
+        </p>
+        <p className="text-muted-foreground">Try a call – no mic or key needed</p>
       </div>
 
       <ul className="mt-5 space-y-3">
