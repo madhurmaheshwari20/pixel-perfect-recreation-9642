@@ -199,6 +199,13 @@ export function useCallSession() {
     [hear, sendStatus],
   );
 
+  const stopRakshaListening = useCallback(() => {
+    listeningRef.current = false;
+    setListening(false);
+    stopMic();
+    sendStatus(dangerRef.current ? "danger" : "on-call");
+  }, [sendStatus, stopMic]);
+
   const finishCall = useCallback(() => {
     if (phaseRef.current !== "in-call") return;
     abortRef.current?.abort();
@@ -299,8 +306,7 @@ export function useCallSession() {
       phaseRef.current = "in-call";
       setPhase("in-call");
       sendStatus("on-call");
-      // Raksha guards every call from its first second; nobody has to tap anything.
-      startRakshaListening("demo");
+      if (personRef.current?.autoGuard) startRakshaListening("demo");
       const ctrl = new AbortController();
       abortRef.current = ctrl;
       void playScript(s, ctrl.signal);
@@ -323,14 +329,14 @@ export function useCallSession() {
     phaseRef.current = "in-call";
     setPhase("in-call");
     sendStatus("on-call");
-    startRakshaListening("live");
+    if (personRef.current?.autoGuard) startRakshaListening("live");
   }, [resetCall, sendStatus, startRakshaListening]);
 
-  /** Shield tap: turns Raksha back on if it is off. A tap never switches protection off. */
-  const turnOnRaksha = useCallback(() => {
+  const toggleListening = useCallback(() => {
     if (phaseRef.current !== "in-call") return;
-    startRakshaListening(mode);
-  }, [mode, startRakshaListening]);
+    if (listeningRef.current) stopRakshaListening();
+    else startRakshaListening(mode);
+  }, [mode, startRakshaListening, stopRakshaListening]);
 
   const answerPractice = useCallback(
     () => startDemo(PRACTICE_SCRIPT_ID, { practice: true }),
@@ -439,7 +445,7 @@ export function useCallSession() {
     outcome,
     startDemo,
     startLive,
-    turnOnRaksha,
+    toggleListening,
     finishCall,
     ringPractice,
     answerPractice,

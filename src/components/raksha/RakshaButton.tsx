@@ -13,15 +13,14 @@ const MOUSE_DRAG_THRESHOLD = 6;
 const TOUCH_DRAG_THRESHOLD = 24;
 
 const STATUS: Record<RakshaState, { hi: string; en: string }> = {
-  idle: { hi: "रक्षा चालू करें", en: "Turn Raksha on" },
+  idle: { hi: "शक हो तो दबाइए", en: "Tap if suspicious" },
   listening: { hi: "रक्षा सुन रहा है", en: "Raksha is listening" },
   danger: { hi: "धोखा! कॉल काटिए", en: "Fraud – cut the call" },
 };
 
 /**
- * The floating Raksha button. Raksha already listens from the start of every
- * call; drag it anywhere inside its container, and a tap (no drag) turns it on
- * if it is off.
+ * The floating Raksha button. Drag it anywhere inside its container; a tap
+ * (no drag) toggles listening.
  */
 export function RakshaButton({ state, onTap }: { state: RakshaState; onTap: () => void }) {
   const wrapRef = useRef<HTMLDivElement>(null);

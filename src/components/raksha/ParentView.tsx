@@ -68,9 +68,11 @@ export function ParentView({
 
       <div className="flex flex-wrap items-center justify-center gap-2">
         <AiBadge status={session.aiStatus} model={session.aiSettings.model} />
-        <span className="rounded-full bg-safe-soft px-3 py-1 text-sm text-safe">
-          <span lang="hi">हर कॉल पर रक्षा अपने-आप सुनता है</span> · Raksha listens on every call
-        </span>
+        {person?.autoGuard && (
+          <span className="rounded-full bg-safe-soft px-3 py-1 text-sm text-safe">
+            Auto-guard on for {person.name}
+          </span>
+        )}
       </div>
       <p className="text-center text-sm text-muted-foreground">
         Tip: open the <span className="font-semibold">Guardian</span> view in a second tab to watch

@@ -28,6 +28,7 @@ export function PersonCard({
 }) {
   const [open, setOpen] = useState(false);
   const copy = STATUS_COPY[status];
+  const autoId = `auto-${person.id}`;
 
   return (
     <article
@@ -75,6 +76,21 @@ export function PersonCard({
             <span lang="hi">{copy.hi}</span> · {copy.en}
           </p>
         </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl bg-background p-3">
+        <label htmlFor={autoId} className="min-w-0 cursor-pointer">
+          <Bi
+            hi="अनजान नंबर पर अपने-आप सुनें"
+            en="Auto-guard unknown numbers"
+            hiClassName="text-lg"
+          />
+        </label>
+        <Switch
+          id={autoId}
+          checked={person.autoGuard}
+          onCheckedChange={(v) => onChange({ ...person, autoGuard: v })}
+        />
       </div>
 
       <button
