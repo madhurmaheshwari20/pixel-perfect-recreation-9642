@@ -10,7 +10,7 @@ RUN bun install --frozen-lockfile
 
 COPY . .
 # No .env and no API keys are needed: AI keys are pasted in the app's Settings at runtime.
-RUN bun run build \
+RUN RAKSHA_STATIC_BUILD=1 bun run build \
   && test -s dist/client/index.html
 
 # ---------- Stage 2: serve the static files with nginx ----------

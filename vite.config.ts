@@ -8,19 +8,20 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { getBuildTarget } from "./docker/build-target";
+
+const buildTarget = getBuildTarget(process.env["RAKSHA_STATIC_BUILD"]);
 
 export default defineConfig({
-  // Docker serves only static files: keep TanStack's dist/client output rather than
-  // Nitro's platform-specific deployment output (which differs outside Lovable).
-  nitro: false,
+  // Only Docker opts out of hosted bundling; publishing keeps the default adapter.
+  nitro: buildTarget.nitro,
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
-    // One reusable HTML shell; nginx falls back to it for every client-side route.
-    // TanStack appends .html to the SPA outputPath, so /index creates index.html.
-    spa: { enabled: true, prerender: { outputPath: "/index" } },
-    pages: [],
+    // Docker generates one shell; hosted builds prerender all three public pages.
+    spa: buildTarget.spa,
+    pages: buildTarget.pages,
     prerender: { enabled: true, autoStaticPathsDiscovery: false, crawlLinks: false },
   },
 });

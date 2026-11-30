@@ -18,11 +18,16 @@ docker compose up --build
 
 Open **http://localhost:3000**. That's it — no API keys and no `.env` file are needed.
 
-The Node 20 build stage installs the committed Bun lockfile and runs `bun run build`.
+The Node 20 build stage installs the committed Bun lockfile and runs
+`RAKSHA_STATIC_BUILD=1 bun run build` (the Dockerfile supplies this flag automatically).
 The static SPA output is **`dist/client`**, including **`index.html`**; no separate
 `guardian/index.html` or `settings/index.html` is required. nginx serves this folder
 with `try_files $uri $uri/ /index.html`, so opening or refreshing `/guardian` and
 `/settings` works on port **3000** (`3000:80`). No production Node server is needed.
+
+Publishing from Lovable uses the default build instead: it keeps the hosted dependency
+bundler and prerenders the three public pages. Do not set `RAKSHA_STATIC_BUILD` in
+Lovable; it is only for the nginx Docker image, not a required environment file.
 
 (Without Docker: `bun install && bun run dev`, then open the printed URL.)
 
