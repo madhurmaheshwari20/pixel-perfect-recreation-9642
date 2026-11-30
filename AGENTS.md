@@ -34,6 +34,7 @@ use the editor.
 - Front-end only: no backend, Lovable Cloud, login or server functions — judges run it as static files behind nginx via `docker compose up --build`.
 - Every page is prerendered (`vite.config.ts` `pages` + `prerender`), and `dist/client` is the static site the Dockerfile copies; add each new route to `pages` and to the Dockerfile's file checks.
 - Router uses `trailingSlash: "preserve"`: prerender requests `/path/`, and the default redirect loops.
+- Retry module-download errors with a full document reload, not router invalidation, because browsers cache rejected dynamic imports; keep ordinary errors on the router retry path.
 - All browser state (people, alerts, AI settings) lives in localStorage and is read in effects after hydration, never in useState initialisers.
 - Detection rules live only in `src/lib/raksha/detector.ts`; alert = strong signal + urgency + score threshold. `src/test/detector.test.ts` keeps every demo script's `isScam` in sync — update both together.
 - Cross-tab sync goes through `src/lib/raksha/alert-sync.ts` (BroadcastChannel, localStorage fallback); never store audio or full transcripts, only the two-line summary.
