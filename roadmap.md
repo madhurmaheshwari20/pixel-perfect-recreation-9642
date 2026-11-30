@@ -6,6 +6,7 @@
 - [x] Activate the shared shield on release, add a tappable status label, and verify all four demo outcomes plus drag behavior; 19 relevant tests passed.
 - [x] Reproduce the phone failure: a finger tap with ~10px wobble counted as a drag; touch now allows a larger wobble (verified with a simulated wobbly tap through to the fraud warning).
 - [ ] Confirm on the user's phone after republishing — waits on the user.
+- [ ] Android Chrome (user's phone): shield shows no light-up or heartbeat after a tap on the live site — make the listening look visible even with phone animations reduced, then re-verify.
 
 ## Published startup recovery
 - [x] Reproduce HTTP 500 on Parent, Guardian and Settings and identify the missing hosted dependency bundle.

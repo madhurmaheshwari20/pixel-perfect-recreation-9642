@@ -118,6 +118,8 @@ export function RakshaButton({ state, onTap }: { state: RakshaState; onTap: () =
             state === "danger"
               ? "bg-danger text-danger-foreground animate-danger hover:bg-danger"
               : "bg-safe text-safe-foreground",
+            // Lit look that never depends on animation, so it shows on every phone.
+            state === "listening" && "border-call-foreground ring-8 ring-safe/50",
           )}
         >
           <span className="flex flex-col items-center leading-none">
@@ -139,7 +141,11 @@ export function RakshaButton({ state, onTap }: { state: RakshaState; onTap: () =
         aria-label={`Raksha status – ${status.en}`}
         className={cn(
           "h-auto flex-col gap-0 whitespace-normal rounded-full px-3 py-1 text-center text-sm leading-tight shadow-soft",
-          state === "danger" ? "bg-danger text-danger-foreground hover:bg-danger" : "bg-call-foreground text-call hover:bg-call-foreground",
+          state === "danger"
+            ? "bg-danger text-danger-foreground hover:bg-danger"
+            : state === "listening"
+              ? "bg-safe text-safe-foreground hover:bg-safe"
+              : "bg-call-foreground text-call hover:bg-call-foreground",
         )}
       >
         <span className="block font-semibold" lang="hi">

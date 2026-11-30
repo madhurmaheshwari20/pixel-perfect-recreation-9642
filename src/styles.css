@@ -234,8 +234,23 @@
   animation: raksha-ring 1.1s ease-in-out infinite;
 }
 
+/* Listening with phone animations reduced: a glow that brightens and fades in
+   place, so the shield still visibly "beats" without moving. */
+@keyframes raksha-glow {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-ripple,
+  .animate-ripple {
+    animation: raksha-glow 1.6s ease-in-out infinite;
+    transform: scale(1.35);
+  }
   .animate-ring {
     animation: none;
   }
