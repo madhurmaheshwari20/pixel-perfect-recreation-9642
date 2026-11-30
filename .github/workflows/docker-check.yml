@@ -1,0 +1,19 @@
+name: Docker check
+on: [push, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start app
+        run: docker compose up -d --build
+      - name: Wait for app
+        run: sleep 20
+      - name: Check port 3000 shows the app
+        run: |
+          curl -sf http://localhost:3000 > page.html
+          head -c 600 page.html
+          if grep -qi "welcome to nginx" page.html; then echo "Default nginx page, not the app"; exit 1; fi
+      - name: Show logs
+        if: always()
+        run: docker compose logs
