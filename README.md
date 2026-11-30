@@ -66,6 +66,53 @@ Microphone (speech recognition) and vibration work best on **Android Chrome** ov
 Browsers block the microphone on plain-http addresses other than localhost, and desktop browsers and iOS
 do not vibrate. Hindi text-to-speech uses whatever Hindi voice your device has installed.
 
+### Android Chrome device test checklist
+
+Run these checks on a **physical Android phone in Chrome**, not a desktop browser or emulator.
+No AI key is needed. Use test phrases only; never speak a real OTP or account details.
+
+**Before testing**
+- [ ] Open Raksha over **HTTPS**, or localhost served on the phone itself. A computer's
+  `http://192.168…:3000` address is not a secure microphone origin; use an HTTPS address instead.
+- [ ] Keep Chrome in the foreground, turn up **media volume**, and disconnect Bluetooth headphones
+  if you want sound from the phone speaker. Note the phone model, Android version and Chrome version.
+
+**1. Hindi voice playback**
+- [ ] On **माता-पिता / Parent**, start **बैंक KYC वाला कॉल**. Confirm the caller's Hindi lines are audible,
+  not just visible on screen; keep **Speaker** on.
+- [ ] Tap the green **रक्षा** button. Once the fraud warning appears, end the call and confirm the
+  Hindi explanation is spoken.
+- [ ] If silent, check media volume and audio output, then check Android's text-to-speech settings
+  for an installed Hindi voice (the settings location varies by phone). Reload and repeat.
+  Visible transcript text alone does **not** pass the voice playback check.
+
+**2. Physical vibration**
+- [ ] Start the bank KYC demo again and tap **रक्षा** before the caller finishes. When the warning
+  appears, confirm the phone physically vibrates and the Raksha button turns red and pulses.
+- [ ] Repeat with **पार्सल डिलीवरी** and tap **रक्षा**. Confirm it stays safe with **no danger vibration**.
+- [ ] If the red warning appears without vibration, check the phone's vibration settings and
+  Do Not Disturb, keep Chrome visible, and retry after tapping Raksha. Record vibration as failed
+  or unavailable on that device; the red warning alone does **not** pass this check.
+
+**3. Microphone permission and live recognition**
+- [ ] End any demo. Select **लाइव माइक से सुनें**, then tap **रक्षा**. When Chrome asks for microphone
+  access, choose **Allow**. If already allowed, a new prompt may not appear.
+- [ ] Say a harmless Hindi sentence near the phone, such as “नमस्ते, मैं घर पर हूँ।” Confirm your words
+  appear in the live transcript. This checks microphone input, not capture of an actual telephone call.
+- [ ] End the session. In Chrome's site controls, reset or block the site's microphone permission,
+  then start live mode and tap Raksha again. Deny the prompt if shown; confirm a microphone-permission
+  error appears rather than treating silence as a safe call.
+- [ ] Restore access through Chrome **Settings → Site settings → Microphone** (or the site's controls).
+  Also check Android **Settings → Apps → Chrome → Permissions → Microphone** and the system microphone
+  privacy switch if available. Reload Raksha, start live mode, tap **रक्षा**, and repeat the sentence;
+  confirm the transcript returns.
+- [ ] If permission is allowed but no transcript appears, check the secure address and internet
+  connection; Chrome speech recognition may depend on an online service. Demo calls must still work
+  without microphone permission or an AI key. End the live session when finished.
+
+Record **pass / fail / unavailable** for each of the three checks, with any error shown. Browser tests
+cannot substitute for these physical-device checks.
+
 ## Privacy
 
 Raksha never records or stores audio. Speech is turned into text in the browser, checked, and thrown away.
