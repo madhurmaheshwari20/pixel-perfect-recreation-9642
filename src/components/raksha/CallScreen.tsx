@@ -180,8 +180,8 @@ export function CallScreen({ session }: { session: CallSession }) {
           </div>
         ) : (
           <p className="text-base text-call-muted" lang="hi">
-            कॉल पर शक हो, तो हरा रक्षा बटन दबाइए।
-            <span className="block text-sm">Suspicious? Tap the green Raksha button.</span>
+            रक्षा चालू करने के लिए हरा बटन दबाइए।
+            <span className="block text-sm">Tap the green button to turn Raksha on.</span>
           </p>
         )}
       </div>
@@ -223,7 +223,7 @@ export function CallScreen({ session }: { session: CallSession }) {
         </CallKey>
       </div>
 
-      <RakshaButton state={rakshaState} onTap={s.toggleListening} />
+      <RakshaButton state={rakshaState} onTap={s.turnOnRaksha} />
     </div>
   );
 }

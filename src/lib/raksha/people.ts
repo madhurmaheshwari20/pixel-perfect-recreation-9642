@@ -13,7 +13,6 @@ export interface Person {
   name: string;
   nameHi: string;
   phone: string;
-  autoGuard: boolean;
   recipients: AlertRecipient[];
 }
 
@@ -25,7 +24,6 @@ export const DEFAULT_PEOPLE: Person[] = [
     name: "Mummy",
     nameHi: "मम्मी",
     phone: "+91 98110 22345",
-    autoGuard: false,
     recipients: [
       { id: "rahul", name: "Rahul", relation: "Beta (aap)", enabled: true },
       { id: "priya", name: "Priya", relation: "Beti", enabled: true },
@@ -37,7 +35,6 @@ export const DEFAULT_PEOPLE: Person[] = [
     name: "Papa",
     nameHi: "पापा",
     phone: "+91 98110 67890",
-    autoGuard: true,
     recipients: [
       { id: "rahul", name: "Rahul", relation: "Beta (aap)", enabled: true },
       { id: "priya", name: "Priya", relation: "Beti", enabled: false },
