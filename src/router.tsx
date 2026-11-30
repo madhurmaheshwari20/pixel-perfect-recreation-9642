@@ -10,8 +10,8 @@ export const getRouter = () => {
     routeTree,
     context: { queryClient },
     scrollRestoration: true,
-    // The build prerenders pages by requesting "/guardian/"; preserving the slash avoids a
-    // redirect loop there, and nginx serves /guardian from guardian/index.html.
+    // Preserve slashes during shell generation and direct visits; nginx serves the
+    // same SPA index.html for /guardian, /settings and their trailing-slash variants.
     trailingSlash: "preserve",
     // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
     defaultPreloadStaleTime: 0,

@@ -8,12 +8,26 @@ jobs:
       - name: Start app
         run: docker compose up -d --build
       - name: Wait for app
-        run: sleep 20
-      - name: Check port 3000 shows the app
         run: |
-          curl -sf http://localhost:3000 > page.html
-          head -c 600 page.html
-          if grep -qi "welcome to nginx" page.html; then echo "Default nginx page, not the app"; exit 1; fi
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://localhost:3000/ > /tmp/raksha.html; then exit 0; fi
+            sleep 2
+          done
+          echo "Raksha did not start on port 3000"; exit 1
+      - name: Check SPA pages and JavaScript on port 3000
+        run: |
+          for path in / /guardian /settings /guardian/ /settings/; do
+            curl -fsS "http://localhost:3000$path" > /tmp/page.html
+            cmp /tmp/raksha.html /tmp/page.html
+            if grep -qi "welcome to nginx" /tmp/page.html; then echo "Default nginx page, not Raksha"; exit 1; fi
+          done
+          asset=$(grep -oE '/assets/[^" ]+\.js' /tmp/raksha.html | head -n 1)
+          test -n "$asset"
+          curl -fsS "http://localhost:3000$asset" > /tmp/raksha.js
+          test -s /tmp/raksha.js
       - name: Show logs
         if: always()
         run: docker compose logs
+      - name: Stop app
+        if: always()
+        run: docker compose down

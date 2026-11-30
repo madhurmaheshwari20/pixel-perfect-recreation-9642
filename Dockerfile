@@ -11,9 +11,7 @@ RUN bun install --frozen-lockfile
 COPY . .
 # No .env and no API keys are needed: AI keys are pasted in the app's Settings at runtime.
 RUN bun run build \
-  && test -f dist/client/index.html \
-  && test -f dist/client/guardian/index.html \
-  && test -f dist/client/settings/index.html
+  && test -s dist/client/index.html
 
 # ---------- Stage 2: serve the static files with nginx ----------
 FROM nginx:1.27-alpine

@@ -10,13 +10,17 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  // Docker serves only static files: keep TanStack's dist/client output rather than
+  // Nitro's platform-specific deployment output (which differs outside Lovable).
+  nitro: false,
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
-    // Every page is the same for every visitor (all state lives in the browser), so the build
-    // prerenders them to static HTML. The Docker image serves that output with nginx.
-    pages: [{ path: "/" }, { path: "/guardian" }, { path: "/settings" }],
-    prerender: { enabled: true, autoStaticPathsDiscovery: false },
+    // One reusable HTML shell; nginx falls back to it for every client-side route.
+    // TanStack appends .html to the SPA outputPath, so /index creates index.html.
+    spa: { enabled: true, prerender: { outputPath: "/index" } },
+    pages: [],
+    prerender: { enabled: true, autoStaticPathsDiscovery: false, crawlLinks: false },
   },
 });

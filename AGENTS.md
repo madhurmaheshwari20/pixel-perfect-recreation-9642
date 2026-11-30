@@ -32,7 +32,7 @@ use the editor.
 ## Raksha project rules
 
 - Front-end only: no backend, Lovable Cloud, login or server functions — judges run it as static files behind nginx via `docker compose up --build`.
-- Every page is prerendered (`vite.config.ts` `pages` + `prerender`), and `dist/client` is the static site the Dockerfile copies; add each new route to `pages` and to the Dockerfile's file checks.
+- Build a static SPA with `nitro: false` and `spa.prerender.outputPath: "/index"`; TanStack generates `dist/client/index.html`, and nginx serves that shell for client routes so Docker never depends on per-route HTML or platform-specific Nitro output.
 - Router uses `trailingSlash: "preserve"`: prerender requests `/path/`, and the default redirect loops.
 - Retry module-download errors with a full document reload, not router invalidation, because browsers cache rejected dynamic imports; keep ordinary errors on the router retry path.
 - All browser state (people, alerts, AI settings) lives in localStorage and is read in effects after hydration, never in useState initialisers.
