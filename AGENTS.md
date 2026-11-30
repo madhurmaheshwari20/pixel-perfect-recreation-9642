@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Raksha project rules
+
+- Front-end only: no backend, Lovable Cloud, login or server functions — judges run it as static files behind nginx via `docker compose up --build`.
+- Every page is prerendered (`vite.config.ts` `pages` + `prerender`), and `dist/client` is the static site the Dockerfile copies; add each new route to `pages` and to the Dockerfile's file checks.
+- Router uses `trailingSlash: "preserve"`: prerender requests `/path/`, and the default redirect loops.
+- All browser state (people, alerts, AI settings) lives in localStorage and is read in effects after hydration, never in useState initialisers.
+- Detection rules live only in `src/lib/raksha/detector.ts`; alert = strong signal + urgency + score threshold. `src/test/detector.test.ts` keeps every demo script's `isScam` in sync — update both together.
+- Cross-tab sync goes through `src/lib/raksha/alert-sync.ts` (BroadcastChannel, localStorage fallback); never store audio or full transcripts, only the two-line summary.
+- AI mode calls an OpenAI-compatible API from the browser with the user's own key from Settings (explicit brief requirement); offline rules must always keep working without it.
+- Docker build installs with bun (pinned in Dockerfile to the lockfile's bun version) on Node 20; keep `bun.lock` committed and frozen.

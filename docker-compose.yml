@@ -1,0 +1,8 @@
+services:
+  raksha:
+    build: .
+    image: raksha:latest
+    container_name: raksha
+    ports:
+      - "3000:80"
+    restart: unless-stopped

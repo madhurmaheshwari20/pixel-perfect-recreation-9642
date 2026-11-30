@@ -14,5 +14,9 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    // Every page is the same for every visitor (all state lives in the browser), so the build
+    // prerenders them to static HTML. The Docker image serves that output with nginx.
+    pages: [{ path: "/" }, { path: "/guardian" }, { path: "/settings" }],
+    prerender: { enabled: true, autoStaticPathsDiscovery: false },
   },
 });
